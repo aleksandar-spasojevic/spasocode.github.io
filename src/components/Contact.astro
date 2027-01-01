@@ -19,7 +19,7 @@ import { siteConfig } from "../config";
       </div>
 
       <div class="lg:col-span-6">
-          <form action="mailto:aleksandar.spasojevic@outlook.com" method="POST" enctype="text/plain" class="max-w-xl m-0">
+          <form id="contact-form" action="mailto:aleksandar.spasojevic@outlook.com" method="POST" enctype="text/plain" class="max-w-xl m-0">
             <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
               <div>
                 <label for="first-name" class="block text-sm/6 font-semibold text-gray-900">First name</label>
@@ -77,3 +77,20 @@ import { siteConfig } from "../config";
       </div>
     </div>
 </section>
+
+<script>
+  document.getElementById("contact-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const to = "aleksandar.spasojevic@outlook.com";
+    const first_name = (document.getElementById("first-name") as HTMLInputElement).value.trim();
+    const last_name = (document.getElementById("last-name") as HTMLInputElement).value.trim();
+    const company = (document.getElementById("company") as HTMLInputElement).value.trim();
+    const email = (document.getElementById("email") as HTMLInputElement).value.trim();
+    const phone_number = (document.getElementById("phone-number") as HTMLInputElement).value.trim();
+    const body = encodeURIComponent(`From: ${first_name} ${last_name} (${company}, ${email}, ${phone_number})\n\n${(document.getElementById("message") as HTMLInputElement).value.trim()}`);
+
+    window.location.href = `mailto:${to}?subject=PageContact&body=${body}`;
+  });
+</script>
+
